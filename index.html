@@ -1,0 +1,57 @@
+<div class="container">
+
+  <h1>性格診断</h1>
+
+  <p class="subtitle">あなたの隠れた性格を見つけよう！</p>
+
+  <div id="quiz">
+
+    <div class="question">
+
+      <p>Q1. 休日の過ごし方は？</p>
+
+      <button onclick="answer(0, 0)">家でゆっくり過ごす</button>
+
+      <button onclick="answer(0, 1)">友達と出かける</button>
+
+    </div>
+
+    <div class="question">
+
+      <p>Q2. 新しいことに挑戦するときは？</p>
+
+      <button onclick="answer(1, 0)">計画を立ててから始める</button>
+
+      <button onclick="answer(1, 1)">まず行動してみる</button>
+
+    </div>
+
+    <div class="question">
+
+      <p>Q3. 困ったときは？</p>
+
+      <button onclick="answer(2, 0)">一人でじっくり考える</button>
+
+      <button onclick="answer(2, 1)">誰かに相談する</button>
+
+    </div>
+
+    <div class="question">
+
+      <p>Q4. 好きなのは？</p>
+
+      <button onclick="answer(3, 0)">落ち着いた静かな場所</button>
+
+      <button onclick="answer(3, 1)">にぎやかで楽しい場所</button>
+
+    </div>
+
+    <button id="resultButton" onclick="showResult()" disabled>
+
+      診断結果を見る
+
+    </button>
+
+  </div>
+
+  <div id="result"></div>
