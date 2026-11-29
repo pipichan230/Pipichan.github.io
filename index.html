@@ -55,3 +55,107 @@
   </div>
 
   <div id="result"></div>
+
+body {
+  font-family: sans-serif;
+  background: #f3eef8;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.container {
+  background: white;
+  max-width: 450px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px #ddd;
+}
+
+h1 {
+  color: #8064a2;
+}
+
+.subtitle {
+  color: #777;
+}
+
+.question {
+  margin: 25px 0;
+}
+
+.question p {
+  font-weight: bold;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 10px;
+  background: #e5d9f2;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #cbb5e5;
+}
+
+#resultButton {
+  background: #8064a2;
+  color: white;
+  font-weight: bold;
+}
+
+#resultButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #8064a2;
+}
+
+let answers = [null, null, null, null];
+
+function answer(question, value) {
+  answers[question] = value;
+
+  const buttons = document.querySelectorAll(
+    ".question"
+  )[question].querySelectorAll("button");
+
+  buttons.forEach((button, index) => {
+    button.style.background =
+      index === value ? "#b99bd9" : "#e5d9f2";
+  });
+
+  if (answers.every(a => a !== null)) {
+    document.getElementById("resultButton").disabled = false;
+  }
+}
+
+function showResult() {
+  let score = answers.reduce((sum, value) => sum + value, 0);
+
+  let message = "";
+
+  if (score <= 1) {
+    message = "あなたは落ち着いた観察者タイプ！\n物事をじっくり考える慎重派です。";
+  } else if (score === 2) {
+    message = "あなたはバランス型！\n状況に合わせて柔軟に行動できます。";
+  } else if (score === 3) {
+    message = "あなたは好奇心旺盛タイプ！\n新しいことに挑戦するのが得意です。";
+  } else {
+    message = "あなたは明るい行動派タイプ！\n人との交流や新しい経験を楽しみます。";
+  }
+
+  document.getElementById("result").innerText =
+    message;
+}
